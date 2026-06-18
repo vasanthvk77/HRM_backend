@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="PaySlipDs">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>99f38734-6094-4589-8a08-86cfadbfc6a5</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="PaySlipDataSet">
+      <Query>
+        <DataSourceName>PaySlipDs</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="OrgName"><DataField>OrgName</DataField></Field>
+        <Field Name="OrgAddress"><DataField>OrgAddress</DataField></Field>
+        <Field Name="MonthYear"><DataField>MonthYear</DataField></Field>
+        <Field Name="EmpName"><DataField>EmpName</DataField></Field>
+        <Field Name="EmpCode"><DataField>EmpCode</DataField></Field>
+        <Field Name="Designation"><DataField>Designation</DataField></Field>
+        <Field Name="Department"><DataField>Department</DataField></Field>
+        <Field Name="Doj"><DataField>Doj</DataField></Field>
+        <Field Name="PfNo"><DataField>PfNo</DataField></Field>
+        <Field Name="EsiNo"><DataField>EsiNo</DataField></Field>
+        <Field Name="BankName"><DataField>BankName</DataField></Field>
+        <Field Name="AccNo"><DataField>AccNo</DataField></Field>
+        <Field Name="Ifsc"><DataField>Ifsc</DataField></Field>
+        <Field Name="TotalDays"><DataField>TotalDays</DataField></Field>
+        <Field Name="PresentDays"><DataField>PresentDays</DataField></Field>
+        <Field Name="LOPDays"><DataField>LOPDays</DataField></Field>
+        <Field Name="BasicPay"><DataField>BasicPay</DataField></Field>
+        <Field Name="EarnedBasic"><DataField>EarnedBasic</DataField></Field>
+        <Field Name="GrossEarnings"><DataField>GrossEarnings</DataField></Field>
+        <Field Name="FullGrossEarnings"><DataField>FullGrossEarnings</DataField></Field>
+        <Field Name="GrossDeduction"><DataField>GrossDeduction</DataField></Field>
+        <Field Name="NetSalary"><DataField>NetSalary</DataField></Field>
+        <Field Name="EarningsList"><DataField>EarningsList</DataField></Field>
+        <Field Name="DeductionsList"><DataField>DeductionsList</DataField></Field>
+        <Field Name="EarnParticulars"><DataField>EarnParticulars</DataField></Field>
+        <Field Name="EarnFull"><DataField>EarnFull</DataField></Field>
+        <Field Name="EarnActual"><DataField>EarnActual</DataField></Field>
+        <Field Name="DedParticulars"><DataField>DedParticulars</DataField></Field>
+        <Field Name="DedAmount"><DataField>DedAmount</DataField></Field>
+        <Field Name="PFWage"><DataField>PFWage</DataField></Field>
+        <Field Name="ESIGross"><DataField>ESIGross</DataField></Field>
+        <Field Name="EPS"><DataField>EPS</DataField></Field>
+        <Field Name="ER_PF"><DataField>ER_PF</DataField></Field>
+        <Field Name="EDLI"><DataField>EDLI</DataField></Field>
+        <Field Name="Admin"><DataField>Admin</DataField></Field>
+        <Field Name="ESI_ER"><DataField>ESI_ER</DataField></Field>
+        <Field Name="EPF_ER_Share"><DataField>EPF_ER_Share</DataField></Field>
+        <Field Name="LogoPath"><DataField>LogoPath</DataField></Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <!-- Branded Header -->
+          <Image Name="Logo">
+            <Source>External</Source>
+            <Value>=First(Fields!LogoPath.Value, "PaySlipDataSet")</Value>
+            <Sizing>FitProportional</Sizing>
+            <Top>0.1in</Top><Left>0.5in</Left><Height>0.8in</Height><Width>0.8in</Width>
+          </Image>
+          <Textbox Name="OrgName">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!OrgName.Value, "PaySlipDataSet")</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>16pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+            <Top>0.1in</Top><Left>1.5in</Left><Height>0.3in</Height><Width>5in</Width>
+          </Textbox>
+          <Textbox Name="HeaderTitle">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>MONTHLY SALARY SLIP</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+            <Top>0.4in</Top><Left>1.5in</Left><Height>0.25in</Height><Width>5in</Width>
+          </Textbox>
+          <Textbox Name="Subtitle">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Work Days: " &amp; First(Fields!PresentDays.Value, "PaySlipDataSet") &amp; " | Pay Date: " &amp; First(Fields!MonthYear.Value, "PaySlipDataSet")</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><Color>DimGray</Color></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+            <Top>0.65in</Top><Left>1.5in</Left><Height>0.2in</Height><Width>5in</Width>
+          </Textbox>
+
+          <!-- Employee Details Section -->
+          <Textbox Name="EmpDetailsLabel">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>Employee Details</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>10pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs>
+            <Top>1.1in</Top><Left>0.2in</Left><Height>0.25in</Height><Width>2in</Width>
+          </Textbox>
+          <Rectangle Name="InfoGrid">
+            <ReportItems>
+              <!-- Row 1: Full Name -->
+              <Textbox Name="lbl1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Name:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!EmpName.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Left>1.2in</Left><Height>0.25in</Height><Width>5.9in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              
+              <!-- Row 2: ID & DOJ -->
+              <Textbox Name="lbl2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Employee ID:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.25in</Top><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!EmpCode.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.25in</Top><Left>1.2in</Left><Height>0.25in</Height><Width>2.3in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="lbl3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Joining Date:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.25in</Top><Left>3.5in</Left><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val3"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Doj.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.25in</Top><Left>4.7in</Left><Height>0.25in</Height><Width>2.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+
+              <!-- Row 3: Desig & Dept -->
+              <Textbox Name="lbl4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Designation:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.5in</Top><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val4"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Designation.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.5in</Top><Left>1.2in</Left><Height>0.25in</Height><Width>2.3in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="lbl5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Department:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.5in</Top><Left>3.5in</Left><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val5"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Department.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.5in</Top><Left>4.7in</Left><Height>0.25in</Height><Width>2.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+
+              <!-- Row 4: Bank & IFSC -->
+              <Textbox Name="lbl6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Bank Account:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.75in</Top><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val6"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!AccNo.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.75in</Top><Left>1.2in</Left><Height>0.25in</Height><Width>2.3in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="lbl7"><Paragraphs><Paragraph><TextRuns><TextRun><Value>IFSC Code:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.75in</Top><Left>3.5in</Left><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val7"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!Ifsc.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.75in</Top><Left>4.7in</Left><Height>0.25in</Height><Width>2.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+
+              <!-- Row 5: PF & ESI -->
+              <Textbox Name="lbl8"><Paragraphs><Paragraph><TextRuns><TextRun><Value>PF No.:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>1in</Top><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val8"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!PfNo.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>1in</Top><Left>1.2in</Left><Height>0.25in</Height><Width>2.3in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="lbl9"><Paragraphs><Paragraph><TextRuns><TextRun><Value>ESI No.:</Value><Style><FontWeight>Bold</FontWeight><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>1in</Top><Left>3.5in</Left><Height>0.25in</Height><Width>1.2in</Width><Style><BackgroundColor>#F5F5F5</BackgroundColor><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="val9"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!EsiNo.Value, "PaySlipDataSet")</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>1in</Top><Left>4.7in</Left><Height>0.25in</Height><Width>2.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+            </ReportItems>
+            <Top>1.4in</Top><Left>0.2in</Left><Height>1.25in</Height><Width>7.1in</Width>
+          </Rectangle>
+
+          <!-- Earnings/Deductions Tables -->
+          <Textbox Name="EarningsTitle"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Earnings</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>2.8in</Top><Left>0.2in</Left><Height>0.2in</Height><Width>1in</Width></Textbox>
+          <Rectangle Name="EarningsTable">
+            <ReportItems>
+              <Textbox Name="Eh1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Description</Value><Style><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Height>0.3in</Height><Width>2in</Width><Style><BackgroundColor>#3B8ED4</BackgroundColor><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="Eh2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Amount</Value><Style><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Left>2in</Left><Height>0.3in</Height><Width>1.4in</Width><Style><BackgroundColor>#3B8ED4</BackgroundColor><PaddingRight>5pt</PaddingRight><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="Ev1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!EarnParticulars.Value, "PaySlipDataSet")</Value><Style><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.3in</Top><Height>1.5in</Height><Width>2in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><PaddingTop>5pt</PaddingTop></Style></Textbox>
+              <Textbox Name="Ev2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!EarnActual.Value, "PaySlipDataSet")</Value><Style><FontSize>9pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Top>0.3in</Top><Left>2in</Left><Height>1.5in</Height><Width>1.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingRight>5pt</PaddingRight><PaddingTop>5pt</PaddingTop></Style></Textbox>
+              <Textbox Name="Et1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total Earnings</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>1.8in</Top><Height>0.3in</Height><Width>2in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="Et2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(First(Fields!GrossEarnings.Value, "PaySlipDataSet"), "N2")</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Top>1.8in</Top><Left>2in</Left><Height>0.3in</Height><Width>1.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingRight>5pt</PaddingRight><PaddingTop>5pt</PaddingTop></Style></Textbox>
+            </ReportItems>
+            <Top>3in</Top><Left>0.2in</Left><Height>2.1in</Height><Width>3.4in</Width>
+          </Rectangle>
+
+          <Textbox Name="DeductionsTitle"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Deductions</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>2.8in</Top><Left>3.9in</Left><Height>0.2in</Height><Width>1in</Width></Textbox>
+          <Rectangle Name="DeductionsTable">
+            <ReportItems>
+              <Textbox Name="Dh1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Description</Value><Style><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Height>0.3in</Height><Width>2in</Width><Style><BackgroundColor>#3B8ED4</BackgroundColor><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="Dh2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Amount</Value><Style><Color>White</Color><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Left>2in</Left><Height>0.3in</Height><Width>1.4in</Width><Style><BackgroundColor>#3B8ED4</BackgroundColor><PaddingRight>5pt</PaddingRight><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="Dv1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!DedParticulars.Value, "PaySlipDataSet")</Value><Style><FontSize>9pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>0.3in</Top><Height>1.5in</Height><Width>2in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><PaddingTop>5pt</PaddingTop></Style></Textbox>
+              <Textbox Name="Dv2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=First(Fields!DedAmount.Value, "PaySlipDataSet")</Value><Style><FontSize>9pt</FontSize></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Top>0.3in</Top><Left>2in</Left><Height>1.5in</Height><Width>1.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingRight>5pt</PaddingRight><PaddingTop>5pt</PaddingTop></Style></Textbox>
+              <Textbox Name="Dt1"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Total Deductions</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>1.8in</Top><Height>0.3in</Height><Width>2in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingLeft>5pt</PaddingLeft><VerticalAlign>Middle</VerticalAlign></Style></Textbox>
+              <Textbox Name="Dt2"><Paragraphs><Paragraph><TextRuns><TextRun><Value>=Format(First(Fields!GrossDeduction.Value, "PaySlipDataSet"), "N2")</Value><Style><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Right</TextAlign></Style></Paragraph></Paragraphs><Top>1.8in</Top><Left>2in</Left><Height>0.3in</Height><Width>1.4in</Width><Style><Border><Style>Solid</Style><Color>LightGrey</Color></Border><PaddingRight>5pt</PaddingRight><PaddingTop>5pt</PaddingTop></Style></Textbox>
+            </ReportItems>
+            <Top>3in</Top><Left>3.9in</Left><Height>2.1in</Height><Width>3.4in</Width>
+          </Rectangle>
+
+          <!-- Net Pay Summary -->
+          <Textbox Name="NetPayLabel">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>NET PAY</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>12pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+            <Top>5.3in</Top><Height>0.25in</Height><Width>7.5in</Width>
+          </Textbox>
+          <Textbox Name="NetPayVal">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>="₹ " &amp; Format(First(Fields!NetSalary.Value, "PaySlipDataSet"), "N2")</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>20pt</FontSize><FontWeight>Bold</FontWeight></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+            <Top>5.55in</Top><Height>0.4in</Height><Width>7.5in</Width>
+          </Textbox>
+          <Textbox Name="AmountInWords">
+            <Paragraphs><Paragraph><TextRuns><TextRun><Value>="Amount in words: " &amp; First(Fields!NetSalary.Value, "PaySlipDataSet")</Value><Style><FontFamily>Segoe UI</FontFamily><FontSize>9pt</FontSize><FontStyle>Italic</FontStyle></Style></TextRun></TextRuns><Style><TextAlign>Center</TextAlign></Style></Paragraph></Paragraphs>
+            <Top>5.95in</Top><Height>0.25in</Height><Width>7.5in</Width>
+          </Textbox>
+
+          <!-- Signatures -->
+          <Textbox Name="EmpSign"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Employee Signature</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>6.8in</Top><Left>0.5in</Left><Height>0.2in</Height><Width>2in</Width><Style><TopBorder><Style>Solid</Style></TopBorder><TextAlign>Center</TextAlign></Style></Textbox>
+          <Textbox Name="AuthSign"><Paragraphs><Paragraph><TextRuns><TextRun><Value>Authorized Signatory</Value><Style><FontSize>8pt</FontSize></Style></TextRun></TextRuns></Paragraph></Paragraphs><Top>6.8in</Top><Left>5.0in</Left><Height>0.2in</Height><Width>2in</Width><Style><TopBorder><Style>Solid</Style></TopBorder><TextAlign>Center</TextAlign></Style></Textbox>
+
+        </ReportItems>
+        <Height>7.5in</Height>
+        <Style><Border><Style>Solid</Style></Border></Style>
+      </Body>
+      <Width>7.5in</Width>
+      <Page>
+        <PageHeight>11.69in</PageHeight><PageWidth>8.27in</PageWidth>
+        <LeftMargin>0.25in</LeftMargin><RightMargin>0.25in</RightMargin>
+        <TopMargin>0.5in</TopMargin><BottomMargin>0.5in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+  <rd:ReportID>f6b53c0f-c383-424b-ae9d-e29924cdfe88</rd:ReportID>
+</Report>

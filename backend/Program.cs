@@ -117,6 +117,7 @@ try
                     var host = new Uri(origin).Host;
                     return host == "localhost" || 
                            host == "127.0.0.1" || 
+                           host == "https://workdesx.com"||
                            host.StartsWith("192.168.") || 
                            host.StartsWith("10.") || 
                            host.StartsWith("172.");
