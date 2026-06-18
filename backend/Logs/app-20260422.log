@@ -1,0 +1,114 @@
+2026-04-22 10:38:04.639 [INF]  | === ProDesX-HRM Backend Starting (Migrations Rev 5: Explicit Columns) ===
+2026-04-22 10:38:05.060 [INF]  | === ProDesX-HRM Backend Starting (Migrations Rev 7: Salary Settings) ===
+2026-04-22 10:38:09.321 [INF]  | [DB] Connected to: 103.235.104.197 | proxPayroll
+2026-04-22 10:38:17.962 [INF]  | [DB] Database exists. Running migrations.sql...
+2026-04-22 10:38:31.622 [WRN]  | [DB] Batch skipped in migrations.sql: Incorrect syntax near '0'.
+2026-04-22 10:38:31.648 [WRN]  | [DB] Batch skipped in migrations.sql: Incorrect syntax near '='.
+2026-04-22 10:38:32.404 [INF]  | [DB] Finished running migrations.sql. 161 batches applied, 2 skipped.
+2026-04-22 10:38:41.201 [WRN]  | [DB] Procedure sp_SyncEmployeeSchedules apply skipped: Incorrect syntax near '0'.
+2026-04-22 10:38:42.156 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 78 applied, 1 skipped.
+2026-04-22 10:38:42.710 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_GetLeaveTypesForOrg' in the database.
+2026-04-22 10:38:42.725 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_GetLeaveTypeSettings' in the database.
+2026-04-22 10:38:42.740 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_ToggleLeaveTypeVisibility' in the database.
+2026-04-22 10:38:42.766 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_UpsertLeaveType' in the database.
+2026-04-22 10:38:42.815 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_DeleteLeaveType' in the database.
+2026-04-22 10:38:42.816 [INF]  | [DB] Finished running LeaveTypes.sql. 3 batches applied, 5 skipped.
+2026-04-22 10:38:43.634 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 5 applied, 0 skipped.
+2026-04-22 10:38:44.879 [INF]  | [DB] Finished running Attendence.sql. 9 batches applied, 0 skipped.
+2026-04-22 10:38:45.066 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 2 applied, 0 skipped.
+2026-04-22 10:38:45.512 [INF]  | [DB] Finished running OrgOT.sql. 11 batches applied, 0 skipped.
+2026-04-22 10:38:46.146 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 5 applied, 0 skipped.
+2026-04-22 10:38:46.262 [WRN]  | [DB] Batch skipped in ProfessionalTax.sql: Invalid column name 'ToAmount'.
+2026-04-22 10:38:46.278 [WRN]  | [DB] Batch skipped in ProfessionalTax.sql: Invalid column name 'ToAmount'.
+2026-04-22 10:38:46.436 [INF]  | [DB] Finished running ProfessionalTax.sql. 3 batches applied, 2 skipped.
+2026-04-22 10:38:46.495 [WRN]  | [DB] Procedure sp_CreateProfessionalTax apply skipped: Invalid column name 'ToAmount'.
+2026-04-22 10:38:46.572 [WRN]  | [DB] Procedure sp_UpdateProfessionalTax apply skipped: Invalid column name 'ToAmount'.
+2026-04-22 10:38:46.791 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 2 applied, 2 skipped.
+2026-04-22 10:38:48.160 [INF]  | [DB] Finished running Allowances.sql. 23 batches applied, 0 skipped.
+2026-04-22 10:38:49.279 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 10 applied, 0 skipped.
+2026-04-22 10:38:50.885 [INF]  | [DB] Finished running Deduction.sql. 29 batches applied, 0 skipped.
+2026-04-22 10:38:52.063 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 13 applied, 0 skipped.
+2026-04-22 10:38:52.462 [INF]  | [DB] Finished running SalaryYear.sql. 6 batches applied, 0 skipped.
+2026-04-22 10:38:52.863 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 5 applied, 0 skipped.
+2026-04-22 10:38:53.154 [INF]  | [DB] Finished running SalarySettings.sql. 5 batches applied, 0 skipped.
+2026-04-22 10:38:53.953 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 4 applied, 0 skipped.
+2026-04-22 10:38:54.997 [INF]  | [DB] Finished running SalaryPerEmployee.sql. 9 batches applied, 0 skipped.
+2026-04-22 10:38:55.938 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 6 applied, 0 skipped.
+2026-04-22 10:38:55.938 [INF]  | [DB] Migrations complete.
+2026-04-22 10:38:56.242 [INF]  | === Backend running at http://0.0.0.0:5217 ===
+2026-04-22 10:38:56.259 [INF] Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager | User profile is available. Using 'C:\Users\vasanth\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-04-22 10:38:56.267 [INF] backend.Services.ShiftScheduleBackgroundService | Shift Schedule Background Service is starting.
+2026-04-22 10:38:56.349 [INF] Microsoft.Hosting.Lifetime | Now listening on: http://0.0.0.0:5217
+2026-04-22 10:38:56.349 [INF] Microsoft.Hosting.Lifetime | Application started. Press Ctrl+C to shut down.
+2026-04-22 10:38:56.349 [INF] Microsoft.Hosting.Lifetime | Hosting environment: Development
+2026-04-22 10:38:56.349 [INF] Microsoft.Hosting.Lifetime | Content root path: C:\Repos_Work\HRM_Prodex\backend
+2026-04-22 10:39:06.271 [INF] backend.Services.ShiftScheduleBackgroundService | Shift Schedule Background Service is running...
+2026-04-22 10:39:09.343 [INF] backend.Services.ShiftScheduleBackgroundService | Shift Schedule Background Service completed. Inserted 0 new schedules for the rolling 30-day window.
+2026-04-22 10:48:01.392 [INF] Microsoft.Hosting.Lifetime | Application is shutting down...
+2026-04-22 10:48:13.298 [INF]  | === ProDesX-HRM Backend Starting (Migrations Rev 5: Explicit Columns) ===
+2026-04-22 10:48:13.603 [INF]  | === ProDesX-HRM Backend Starting (Migrations Rev 7: Salary Settings) ===
+2026-04-22 10:48:13.775 [INF]  | [DB] Connected to: 103.235.104.197 | proxPayroll
+2026-04-22 10:48:13.982 [INF]  | [DB] Database exists. Running migrations.sql...
+2026-04-22 10:48:17.133 [WRN]  | [DB] Batch skipped in migrations.sql: Incorrect syntax near ')'.
+2026-04-22 10:48:17.153 [WRN]  | [DB] Batch skipped in migrations.sql: Incorrect syntax near '='.
+2026-04-22 10:48:17.636 [INF]  | [DB] Finished running migrations.sql. 163 batches applied, 2 skipped.
+2026-04-22 10:48:21.058 [WRN]  | [DB] Procedure sp_SyncEmployeeSchedules apply skipped: Incorrect syntax near ')'.
+2026-04-22 10:48:21.549 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 79 applied, 1 skipped.
+2026-04-22 10:48:21.628 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_GetLeaveTypesForOrg' in the database.
+2026-04-22 10:48:21.641 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_GetLeaveTypeSettings' in the database.
+2026-04-22 10:48:21.653 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_ToggleLeaveTypeVisibility' in the database.
+2026-04-22 10:48:21.667 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_UpsertLeaveType' in the database.
+2026-04-22 10:48:21.678 [WRN]  | [DB] Batch skipped in LeaveTypes.sql: There is already an object named 'sp_DeleteLeaveType' in the database.
+2026-04-22 10:48:21.678 [INF]  | [DB] Finished running LeaveTypes.sql. 3 batches applied, 5 skipped.
+2026-04-22 10:48:21.879 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 5 applied, 0 skipped.
+2026-04-22 10:48:22.168 [INF]  | [DB] Finished running Attendence.sql. 9 batches applied, 0 skipped.
+2026-04-22 10:48:22.344 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 2 applied, 0 skipped.
+2026-04-22 10:48:22.570 [INF]  | [DB] Finished running OrgOT.sql. 11 batches applied, 0 skipped.
+2026-04-22 10:48:23.036 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 5 applied, 0 skipped.
+2026-04-22 10:48:23.237 [INF]  | [DB] Finished running ProfessionalTax.sql. 8 batches applied, 0 skipped.
+2026-04-22 10:48:23.442 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 6 applied, 0 skipped.
+2026-04-22 10:48:23.873 [INF]  | [DB] Finished running Allowances.sql. 23 batches applied, 0 skipped.
+2026-04-22 10:48:24.220 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 10 applied, 0 skipped.
+2026-04-22 10:48:24.804 [INF]  | [DB] Finished running Deduction.sql. 31 batches applied, 0 skipped.
+2026-04-22 10:48:25.222 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 13 applied, 0 skipped.
+2026-04-22 10:48:25.331 [INF]  | [DB] Finished running SalaryYear.sql. 6 batches applied, 0 skipped.
+2026-04-22 10:48:25.494 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 5 applied, 0 skipped.
+2026-04-22 10:48:25.581 [INF]  | [DB] Finished running SalarySettings.sql. 5 batches applied, 0 skipped.
+2026-04-22 10:48:25.695 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 4 applied, 0 skipped.
+2026-04-22 10:48:25.943 [INF]  | [DB] Finished running SalaryPerEmployee.sql. 9 batches applied, 0 skipped.
+2026-04-22 10:48:26.164 [INF]  | [DB] Procedures refreshed (Compatibility Mode). 6 applied, 0 skipped.
+2026-04-22 10:48:26.164 [INF]  | [DB] Migrations complete.
+2026-04-22 10:48:26.597 [INF]  | === Backend running at http://0.0.0.0:5217 ===
+2026-04-22 10:48:26.618 [INF] Microsoft.AspNetCore.DataProtection.KeyManagement.XmlKeyManager | User profile is available. Using 'C:\Users\vasanth\AppData\Local\ASP.NET\DataProtection-Keys' as key repository and Windows DPAPI to encrypt keys at rest.
+2026-04-22 10:48:26.629 [INF] backend.Services.ShiftScheduleBackgroundService | Shift Schedule Background Service is starting.
+2026-04-22 10:48:26.725 [INF] Microsoft.Hosting.Lifetime | Now listening on: http://0.0.0.0:5217
+2026-04-22 10:48:26.725 [INF] Microsoft.Hosting.Lifetime | Application started. Press Ctrl+C to shut down.
+2026-04-22 10:48:26.725 [INF] Microsoft.Hosting.Lifetime | Hosting environment: Development
+2026-04-22 10:48:26.725 [INF] Microsoft.Hosting.Lifetime | Content root path: C:\Repos_Work\HRM_Prodex\backend
+2026-04-22 10:48:36.637 [INF] backend.Services.ShiftScheduleBackgroundService | Shift Schedule Background Service is running...
+2026-04-22 10:48:39.517 [INF] backend.Services.ShiftScheduleBackgroundService | Shift Schedule Background Service completed. Inserted 0 new schedules for the rolling 30-day window.
+2026-04-22 16:08:48.784 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request starting HTTP/1.1 POST http://localhost:5217/hubs/allowances/negotiate?negotiateVersion=1 - null 0
+2026-04-22 16:08:48.786 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request starting HTTP/1.1 POST http://localhost:5217/hubs/salaryyears/negotiate?negotiateVersion=1 - null 0
+2026-04-22 16:08:48.875 [INF] Microsoft.AspNetCore.Cors.Infrastructure.CorsService | CORS policy execution successful.
+2026-04-22 16:08:48.875 [INF] Microsoft.AspNetCore.Cors.Infrastructure.CorsService | CORS policy execution successful.
+2026-04-22 16:08:48.904 [WRN] Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware | Failed to determine the https port for redirect.
+2026-04-22 16:08:48.954 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executing endpoint '/hubs/allowances/negotiate'
+2026-04-22 16:08:48.954 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executing endpoint '/hubs/salaryyears/negotiate'
+2026-04-22 16:08:48.971 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executed endpoint '/hubs/allowances/negotiate'
+2026-04-22 16:08:48.971 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executed endpoint '/hubs/salaryyears/negotiate'
+2026-04-22 16:08:48.973 [INF] Serilog.AspNetCore.RequestLoggingMiddleware | HTTP POST /hubs/salaryyears/negotiate → 200 (20.1ms)
+2026-04-22 16:08:48.973 [INF] Serilog.AspNetCore.RequestLoggingMiddleware | HTTP POST /hubs/allowances/negotiate → 200 (20.1ms)
+2026-04-22 16:08:48.975 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request finished HTTP/1.1 POST http://localhost:5217/hubs/salaryyears/negotiate?negotiateVersion=1 - 200 316 application/json 199.2832ms
+2026-04-22 16:08:48.977 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request finished HTTP/1.1 POST http://localhost:5217/hubs/allowances/negotiate?negotiateVersion=1 - 200 316 application/json 200.9229ms
+2026-04-22 16:08:49.038 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request starting HTTP/1.1 GET http://localhost:5217/hubs/salaryyears?id=2EfYngUHJjIr9ljrcbn4vA - null null
+2026-04-22 16:08:49.048 [INF] Microsoft.AspNetCore.Cors.Infrastructure.CorsService | CORS policy execution successful.
+2026-04-22 16:08:49.057 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executing endpoint '/hubs/salaryyears'
+2026-04-22 16:08:49.095 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request starting HTTP/1.1 GET http://localhost:5217/hubs/allowances?id=CBSjATLlcOGTrehQdTLBHw - null null
+2026-04-22 16:08:49.095 [INF] Microsoft.AspNetCore.Cors.Infrastructure.CorsService | CORS policy execution successful.
+2026-04-22 16:08:49.095 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executing endpoint '/hubs/allowances'
+2026-04-22 16:27:33.926 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executed endpoint '/hubs/allowances'
+2026-04-22 16:27:33.926 [INF] Microsoft.AspNetCore.Routing.EndpointMiddleware | Executed endpoint '/hubs/salaryyears'
+2026-04-22 16:27:33.927 [INF] Serilog.AspNetCore.RequestLoggingMiddleware | HTTP GET /hubs/salaryyears → 101 (1124865.8ms)
+2026-04-22 16:27:33.927 [INF] Serilog.AspNetCore.RequestLoggingMiddleware | HTTP GET /hubs/allowances → 101 (1124827.8ms)
+2026-04-22 16:27:33.930 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request finished HTTP/1.1 GET http://localhost:5217/hubs/salaryyears?id=2EfYngUHJjIr9ljrcbn4vA - 101 null null 1124887.8437ms
+2026-04-22 16:27:33.930 [INF] Microsoft.AspNetCore.Hosting.Diagnostics | Request finished HTTP/1.1 GET http://localhost:5217/hubs/allowances?id=CBSjATLlcOGTrehQdTLBHw - 101 null null 1124831.5906ms

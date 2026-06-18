@@ -1,0 +1,968 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2016/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <AutoRefresh>0</AutoRefresh>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <DataSources>
+    <DataSource Name="Form16Ds">
+      <ConnectionProperties>
+        <DataProvider>System.Data.DataSet</DataProvider>
+        <ConnectString>/* Local Connection */</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>c1234567-89ab-cdef-0123-456789abcdef</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="Form16DataSet">
+      <Query>
+        <DataSourceName>Form16Ds</DataSourceName>
+        <CommandText>/* Local Query */</CommandText>
+      </Query>
+      <Fields>
+        <Field Name="OrgName">
+          <DataField>OrgName</DataField>
+        </Field>
+        <Field Name="OrgAddress">
+          <DataField>OrgAddress</DataField>
+        </Field>
+        <Field Name="EmpName">
+          <DataField>EmpName</DataField>
+        </Field>
+        <Field Name="EmpCode">
+          <DataField>EmpCode</DataField>
+        </Field>
+        <Field Name="FinancialYear">
+          <DataField>FinancialYear</DataField>
+        </Field>
+        <Field Name="GrossSalary">
+          <DataField>GrossSalary</DataField>
+        </Field>
+        <Field Name="TotalDeductions">
+          <DataField>TotalDeductions</DataField>
+        </Field>
+        <Field Name="NetPay">
+          <DataField>NetPay</DataField>
+        </Field>
+        <Field Name="FixedGross">
+          <DataField>FixedGross</DataField>
+        </Field>
+        <Field Name="EarnedGross">
+          <DataField>EarnedGross</DataField>
+        </Field>
+        <Field Name="MonthsList">
+          <DataField>MonthsList</DataField>
+        </Field>
+        <Field Name="MonthlyGrossList">
+          <DataField>MonthlyGrossList</DataField>
+        </Field>
+        <Field Name="MonthlyDeductionsList">
+          <DataField>MonthlyDeductionsList</DataField>
+        </Field>
+        <Field Name="MonthlyNetList">
+          <DataField>MonthlyNetList</DataField>
+        </Field>
+      </Fields>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+
+          <!-- ===== HEADER BAND ===== -->
+          <Textbox Name="HeaderBand">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value> </Value>
+                    <Style />
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>0in</Top>
+            <Left>0in</Left>
+            <Height>1.1in</Height>
+            <Width>7.5in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+            </Style>
+          </Textbox>
+
+          <!-- Title -->
+          <Textbox Name="ReportTitle">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Financial Year Salary Summary</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>18pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Annual Employee Earnings Statement</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#BBDEFB</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.18in</Top>
+            <Left>0.3in</Left>
+            <Height>0.75in</Height>
+            <Width>5in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- FY Badge -->
+          <Textbox Name="FYBadge">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>FY </Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <Color>#BBDEFB</Color>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!FinancialYear.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>13pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Right</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.28in</Top>
+            <Left>5.2in</Left>
+            <Height>0.55in</Height>
+            <Width>2.0in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+              <PaddingRight>8pt</PaddingRight>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- ===== ORG + EMPLOYEE INFO CARDS ===== -->
+
+          <!-- Org Card -->
+          <Textbox Name="OrgCard">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>ORGANISATION</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>7pt</FontSize>
+                      <Color>#1565C0</Color>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!OrgName.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!OrgAddress.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <Color>#616161</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.25in</Top>
+            <Left>0.3in</Left>
+            <Height>0.85in</Height>
+            <Width>3.3in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E3F2FD</Color>
+                <Width>1.5pt</Width>
+              </Border>
+              <BackgroundColor>#F8FBFF</BackgroundColor>
+              <PaddingLeft>8pt</PaddingLeft>
+              <PaddingTop>6pt</PaddingTop>
+              <PaddingRight>6pt</PaddingRight>
+            </Style>
+          </Textbox>
+
+          <!-- Employee Card -->
+          <Textbox Name="EmpCard">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>EMPLOYEE</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>7pt</FontSize>
+                      <Color>#1565C0</Color>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!EmpName.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>11pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Employee Code: </Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <Color>#616161</Color>
+                    </Style>
+                  </TextRun>
+                  <TextRun>
+                    <Value>=First(Fields!EmpCode.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#424242</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.25in</Top>
+            <Left>3.9in</Left>
+            <Height>0.85in</Height>
+            <Width>3.3in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E3F2FD</Color>
+                <Width>1.5pt</Width>
+              </Border>
+              <BackgroundColor>#F8FBFF</BackgroundColor>
+              <PaddingLeft>8pt</PaddingLeft>
+              <PaddingTop>6pt</PaddingTop>
+              <PaddingRight>6pt</PaddingRight>
+            </Style>
+          </Textbox>
+
+          <!-- ===== SUMMARY SECTION HEADER ===== -->
+          <Textbox Name="SummaryHeader">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Salary Summary</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>10pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#1565C0</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.3in</Top>
+            <Left>0.3in</Left>
+            <Height>0.28in</Height>
+            <Width>6.9in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Textbox>
+
+          <!-- Table Column Headers -->
+          <Textbox Name="ColHeaderParticulars">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Particulars</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.63in</Top>
+            <Left>0.3in</Left>
+            <Height>0.28in</Height>
+            <Width>5.0in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="ColHeaderAmount">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Amount (₹)</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.63in</Top>
+            <Left>5.35in</Left>
+            <Height>0.28in</Height>
+            <Width>1.85in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- ===== ROW 1: Fixed Gross Salary ===== -->
+          <Textbox Name="FixedGrossLabel">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Fixed Gross Salary</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.91in</Top>
+            <Left>0.3in</Left>
+            <Height>0.3in</Height>
+            <Width>5.0in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>5pt</PaddingTop>
+            </Style>
+          </Textbox>
+          <Textbox Name="FixedGrossVal">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Format(First(Fields!FixedGross.Value, "Form16DataSet"), "N2")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.91in</Top>
+            <Left>5.35in</Left>
+            <Height>0.3in</Height>
+            <Width>1.85in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>5pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- ===== ROW 2: Earned Gross Salary ===== -->
+          <Textbox Name="EarnedGrossLabel">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Earned Gross Salary</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.21in</Top>
+            <Left>0.3in</Left>
+            <Height>0.3in</Height>
+            <Width>5.0in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>5pt</PaddingTop>
+            </Style>
+          </Textbox>
+          <Textbox Name="EarnedGrossVal">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Format(First(Fields!EarnedGross.Value, "Form16DataSet"), "N2")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.21in</Top>
+            <Left>5.35in</Left>
+            <Height>0.3in</Height>
+            <Width>1.85in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>5pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- ===== ROW 3: Total Deductions ===== -->
+          <Textbox Name="DeductionsLabel">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Total Deductions</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#C62828</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.51in</Top>
+            <Left>0.3in</Left>
+            <Height>0.3in</Height>
+            <Width>5.0in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>#FFF8F8</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>5pt</PaddingTop>
+            </Style>
+          </Textbox>
+          <Textbox Name="DeductionsVal">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Format(First(Fields!TotalDeductions.Value, "Form16DataSet"), "N2")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#C62828</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.51in</Top>
+            <Left>5.35in</Left>
+            <Height>0.3in</Height>
+            <Width>1.85in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>#FFF8F8</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>5pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- ===== ROW 4: Net Pay (highlighted) ===== -->
+          <Textbox Name="NetPayLabel">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Net Pay (Take-Home)</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>10pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.81in</Top>
+            <Left>0.3in</Left>
+            <Height>0.36in</Height>
+            <Width>5.0in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+          <Textbox Name="NetPayVal">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=Format(First(Fields!NetPay.Value, "Form16DataSet"), "N2")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>10pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.81in</Top>
+            <Left>5.35in</Left>
+            <Height>0.36in</Height>
+            <Width>1.85in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+           <!-- ===== MONTHLY BREAKDOWN SECTION ===== -->
+          <Textbox Name="MonthlyBreakdownHeader">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Month-wise Salary &amp; Deductions Breakdown</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>10pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>#1565C0</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.35in</Top>
+            <Left>0.3in</Left>
+            <Height>0.28in</Height>
+            <Width>6.9in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+            </Style>
+          </Textbox>
+
+          <!-- Monthly Table Column Headers -->
+          <Textbox Name="MColMonth">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Month</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.68in</Top>
+            <Left>0.3in</Left>
+            <Height>0.28in</Height>
+            <Width>2.0in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="MColGross">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Earned Gross (₹)</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.68in</Top>
+            <Left>2.3in</Left>
+            <Height>0.28in</Height>
+            <Width>1.6in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="MColDeductions">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Deductions (₹)</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.68in</Top>
+            <Left>3.9in</Left>
+            <Height>0.28in</Height>
+            <Width>1.6in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="MColNetPay">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>Net Pay (₹)</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>8.5pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                      <Color>White</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.68in</Top>
+            <Left>5.5in</Left>
+            <Height>0.28in</Height>
+            <Width>1.7in</Width>
+            <Style>
+              <Border><Style>None</Style></Border>
+              <BackgroundColor>#1565C0</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>4pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- Monthly Table Data Rows (Multi-line text alignment) -->
+          <Textbox Name="MValMonth">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MonthsList.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Left</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.96in</Top>
+            <Left>0.3in</Left>
+            <Height>1.8in</Height>
+            <Width>2.0in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingLeft>10pt</PaddingLeft>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="MValGross">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MonthlyGrossList.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.96in</Top>
+            <Left>2.3in</Left>
+            <Height>1.8in</Height>
+            <Width>1.6in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="MValDeductions">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MonthlyDeductionsList.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#C62828</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.96in</Top>
+            <Left>3.9in</Left>
+            <Height>1.8in</Height>
+            <Width>1.6in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>#FFF8F8</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <Textbox Name="MValNetPay">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!MonthlyNetList.Value, "Form16DataSet")</Value>
+                    <Style>
+                      <FontFamily>Segoe UI Light</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#212121</Color>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Right</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.96in</Top>
+            <Left>5.5in</Left>
+            <Height>1.8in</Height>
+            <Width>1.7in</Width>
+            <Style>
+              <Border>
+                <Style>Solid</Style>
+                <Color>#E0E0E0</Color>
+              </Border>
+              <BackgroundColor>White</BackgroundColor>
+              <PaddingRight>10pt</PaddingRight>
+              <PaddingTop>6pt</PaddingTop>
+            </Style>
+          </Textbox>
+
+          <!-- ===== FOOTER NOTE ===== -->
+          <Textbox Name="FooterNote">
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>This is a system-generated salary summary for the financial year. All amounts are in Indian Rupees (INR).</Value>
+                    <Style>
+                      <FontFamily>Segoe UI</FontFamily>
+                      <FontSize>7.5pt</FontSize>
+                      <Color>#9E9E9E</Color>
+                      <FontStyle>Italic</FontStyle>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style><TextAlign>Center</TextAlign></Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>6.85in</Top>
+            <Left>0.3in</Left>
+            <Height>0.25in</Height>
+            <Width>6.9in</Width>
+            <Style>
+              <Border>
+                <Style>None</Style>
+              </Border>
+            </Style>
+          </Textbox>
+
+        </ReportItems>
+        <Height>7.2in</Height>
+        <Style>
+          <BackgroundColor>White</BackgroundColor>
+        </Style>
+      </Body>
+      <Width>7.5in</Width>
+      <Page>
+        <PageHeight>11in</PageHeight>
+        <PageWidth>8.5in</PageWidth>
+        <LeftMargin>0.5in</LeftMargin>
+        <RightMargin>0.5in</RightMargin>
+        <TopMargin>0.3in</TopMargin>
+        <BottomMargin>0.3in</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>
