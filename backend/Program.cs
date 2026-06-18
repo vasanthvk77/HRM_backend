@@ -24,7 +24,7 @@ Log.Logger = new LoggerConfiguration()
 try
 {
     Log.Information("=== ProDesX-HRM Backend Starting (Migrations Rev 5: Explicit Columns) ===");
-
+ 
     var builder = WebApplication.CreateBuilder(args);
     var securedConnection = builder.Configuration.GetValue<bool>("SecuredConnection");
 
@@ -44,7 +44,7 @@ try
     // ── HashId Opaque Identifiers ──
     var hashIdService = new backend.Services.HashIdService(builder.Configuration);
     builder.Services.AddSingleton<backend.Services.IHashIdService>(hashIdService);
-
+    
     // Create converters once
     var intConverter = new backend.Services.HashIdJsonConverter(hashIdService);
     var intNullableConverter = new backend.Services.HashIdJsonConverterNullable(hashIdService);
@@ -59,7 +59,7 @@ try
     {
         options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
         options.JsonSerializerOptions.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
-
+        
         options.JsonSerializerOptions.TypeInfoResolver = new System.Text.Json.Serialization.Metadata.DefaultJsonTypeInfoResolver
         {
             Modifiers = { (jsonTypeInfo) => backend.Services.HashIdJsonConverter.ApplyHashIdConverters(jsonTypeInfo, intConverter, intNullableConverter, listIntConverter) }
@@ -69,7 +69,7 @@ try
     builder.Services.AddEndpointsApiExplorer();
     builder.Services.AddSwaggerGen();
     builder.Services.AddSignalR();
-
+    
     // Register background tasks
     builder.Services.AddHostedService<backend.Services.ShiftScheduleBackgroundService>();
     builder.Services.AddScoped<backend.Services.ExportService>();
@@ -112,14 +112,15 @@ try
         options.AddPolicy("AllowAll",
             policy =>
             {
-                policy.SetIsOriginAllowed(origin =>
+                policy.SetIsOriginAllowed(origin => 
                 {
                     var host = new Uri(origin).Host;
-                    return host == "localhost" ||
-                           host == "127.0.0.1" ||
-                           host == "workdesx.com" ||
-                           host.StartsWith("192.168.") ||
-                           host.StartsWith("10.") ||
+                    return host == "localhost" || 
+                           host == "127.0.0.1" || 
+                           host == "https://workdesx.com"||
+                           host == "workdesx.com"||
+                           host.StartsWith("192.168.") || 
+                           host.StartsWith("10.") || 
                            host.StartsWith("172.");
                 })
                       .AllowAnyMethod()
@@ -135,30 +136,30 @@ try
     var app = builder.Build();
 
     // Auto-Initialize Database
-    var schemaPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/schema.sql");
+    var schemaPath     = Path.Combine(app.Environment.ContentRootPath, "../DBModules/schema.sql");
     var migrationsPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/migrations.sql");
     var seedFieldsPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/seed_fields.sql");
     var employeesLookupPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Employees_Lookup.sql");
     var leaveTypesPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/LeaveTypes.sql");
     var attendancePath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Attendence.sql");
-    var orgOtPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/OrgOT.sql");
+    var orgOtPath      = Path.Combine(app.Environment.ContentRootPath, "../DBModules/OrgOT.sql");
     var professionalTaxPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/ProfessionalTax.sql");
     var allowancesPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Allowances.sql");
-    var deductionPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Deduction.sql");
-
-    var salaryYearPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/SalaryYear.sql");
+    var deductionPath  = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Deduction.sql");
+    
+    var salaryYearPath  = Path.Combine(app.Environment.ContentRootPath, "../DBModules/SalaryYear.sql");
     var salarySettingsPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/SalarySettings.sql");
     var salaryPerEmployeePath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/SalaryPerEmployee.sql");
-    var weekendPolicyPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/WeekendConfig.sql");
+    var weekendPolicyPath     = Path.Combine(app.Environment.ContentRootPath, "../DBModules/WeekendConfig.sql");
     var attendanceImportPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/EsslAttendanceImport.sql");
-    var form16Path = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Form16.sql");
+    var form16Path            = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Form16.sql");
     var biometricIntegrationPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/BiometricIntegration.sql");
     var employeePath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Employee.sql");
     var leaveManagementPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/LeaveManagement.sql");
     var shiftsPath = Path.Combine(app.Environment.ContentRootPath, "../DBModules/Shifts.sql");
-    var adminEmail = app.Configuration["InitialAdmin:Email"] ?? throw new Exception("'InitialAdmin:Email' is missing");
+    var adminEmail    = app.Configuration["InitialAdmin:Email"]    ?? throw new Exception("'InitialAdmin:Email' is missing");
     var adminPassword = app.Configuration["InitialAdmin:Password"] ?? throw new Exception("'InitialAdmin:Password' is missing");
-
+    
     DbInitializer.Initialize(connectionString, schemaPath, migrationsPath, seedFieldsPath, employeesLookupPath, leaveTypesPath, attendancePath, orgOtPath, professionalTaxPath, allowancesPath, deductionPath, salaryYearPath, salarySettingsPath, salaryPerEmployeePath, weekendPolicyPath, attendanceImportPath, form16Path, biometricIntegrationPath, employeePath, leaveManagementPath, shiftsPath, adminEmail, adminPassword);
 
     var backendUrl = securedConnection
